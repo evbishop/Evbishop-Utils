@@ -15,6 +15,7 @@ namespace Evbishop.Editor
         private static void ClearSaves()
         {
             PlayerPrefs.DeleteAll();
+            PlayerPrefs.Save();
         }
     }
 }

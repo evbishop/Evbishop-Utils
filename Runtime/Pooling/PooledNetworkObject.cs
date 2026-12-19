@@ -1,5 +1,4 @@
 using System;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Evbishop.Runtime.Pooling
@@ -8,7 +7,7 @@ namespace Evbishop.Runtime.Pooling
     public struct PooledNetworkObject
     {
         [field: SerializeField] public GameObject Prefab { get; private set; }
-        [field: SerializeField, GUIColor(nameof(GetCountColor)), MinValue(0)] public int Count { get; private set; }
+        [field: SerializeField, Min(0)] public int Count { get; private set; }
 
         private Color GetCountColor()
         {

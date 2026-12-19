@@ -1,10 +1,9 @@
-﻿using Sirenix.OdinInspector;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Evbishop.Runtime.UI
 {
     [RequireComponent(typeof(RectTransform))]
-    public class UIBehaviour : SerializedMonoBehaviour
+    public class UIBehaviour : MonoBehaviour
     {
         protected const string CALLBACKS = "Callbacks";
 

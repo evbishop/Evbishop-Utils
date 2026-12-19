@@ -1,5 +1,4 @@
 ﻿#if UNITY_EDITOR
-using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,10 +14,10 @@ namespace Evbishop.Editor.Texture_Batch_Editor
         private const string BUILD_REPORT_PATH_LIBRARY = "Library/LastBuild.buildreport";
         private const string BUILD_REPORT_PATH_ASSETS = "Assets/BuildReports";
 
-        [SerializeField, TabGroup(GROUP_BUILD), Tooltip("If enabled, the tool" +
+        [SerializeField, Tooltip("If enabled, the tool" +
             " will get build data from the BuildReportContainer scriptable object")]
         private bool useManuallyCopiedBuildReport;
-        [SerializeField, TabGroup(GROUP_BUILD)] private string[] filterFolders;
+        [SerializeField] private string[] filterFolders;
 
         private void CrawlTexturesInLastBuildReport(TextureAction action, bool isOn = false, int value = 0)
         {
@@ -101,7 +100,6 @@ namespace Evbishop.Editor.Texture_Batch_Editor
             }
         }
 
-        [Button(COUNT_TEXTURES), TabGroup(GROUP_BUILD)]
         private void CountTexturesInBuild()
         {
             CrawlTexturesInLastBuildReport((bool _, int _, TextureImporter _, string _, ref int count) =>
@@ -110,14 +108,12 @@ namespace Evbishop.Editor.Texture_Batch_Editor
             });
         }
 
-        [Button(SET_CRUNCH_COMPRESSION), TabGroup(GROUP_BUILD)]
-        private void SetCrunchCompressionBuild(bool isOn, int quality = 75)
+        private void SetCrunchCompressionBuild(bool isOn, int quality)
         {
             CrawlTexturesInLastBuildReport(SetCrunchCompression, isOn, quality);
         }
 
-        [Button(SET_MIP_STREAMING), TabGroup(GROUP_BUILD)]
-        private void SetMipStreamingBuild(bool isOn, int priority = 0)
+        private void SetMipStreamingBuild(bool isOn, int priority)
         {
             CrawlTexturesInLastBuildReport(SetMipStreaming, isOn, priority);
         }

@@ -1,8 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using Evbishop.Runtime.Inspector;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Evbishop.Runtime.Pooling;
-using JEGStudios.UI;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,15 +16,15 @@ namespace Evbishop.Runtime.UI
         private const string SETTINGS = "Popup Settings";
         private const string REFERENCES = "Popup References";
 
-        [SerializeField, TabGroup(SETTINGS)] private bool _setMaxSortOrder = true;
-        [SerializeField, TabGroup(SETTINGS)] private bool _blockBackButton = true;
-        [SerializeField, TabGroup(SETTINGS)] private bool _hideByAnyButton = true;
-        [field: SerializeField, TabGroup(SETTINGS)] public bool HideByBackButton { get; private set; }
+        [SerializeField, FoldoutGroup(SETTINGS)] private bool _setMaxSortOrder = true;
+        [SerializeField, FoldoutGroup(SETTINGS)] private bool _blockBackButton = true;
+        [SerializeField, FoldoutGroup(SETTINGS)] private bool _hideByAnyButton = true;
+        [field: SerializeField, FoldoutGroup(SETTINGS)] public bool HideByBackButton { get; private set; }
 
-        [field: SerializeField, TabGroup(REFERENCES)] public List<TMP_Text> Texts { get; private set; } = new();
-        [field: SerializeField, TabGroup(REFERENCES)] public List<Image> Images { get; private set; } = new();
-        [field: SerializeField, TabGroup(REFERENCES)] public List<UIButton> Buttons { get; private set; } = new();
-        [field: SerializeField, TabGroup(REFERENCES)] public List<TMP_InputField> InputFields { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(REFERENCES)] public List<TMP_Text> Texts { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(REFERENCES)] public List<Image> Images { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(REFERENCES)] public List<UIButton> Buttons { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(REFERENCES)] public List<TMP_InputField> InputFields { get; private set; } = new();
 
         private PoolItem _poolItem;
         private Vector3 _originalScale;

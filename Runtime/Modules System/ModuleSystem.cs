@@ -1,10 +1,6 @@
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using System;
 using System.Collections.Generic;
-#if UNITY_EDITOR
-using Sirenix.OdinInspector.Editor;
-#endif
+using UnityEngine;
 
 namespace Evbishop.Runtime.ModulesSystem
 {
@@ -12,23 +8,7 @@ namespace Evbishop.Runtime.ModulesSystem
     public abstract class ModulesSystem<T>
         where T : ModuleBase
     {
-        [OdinSerialize]
-#if UNITY_EDITOR
-        [OnCollectionChanged(nameof(BeforeModulesChanged), nameof(AfterModulesChanged))]
-#endif
-        private T[] _modules = new T[0];
-
-#if UNITY_EDITOR
-        public virtual void BeforeModulesChanged(CollectionChangeInfo info, object value)
-        {
-
-        }
-
-        public virtual void AfterModulesChanged(CollectionChangeInfo info, object value)
-        {
-
-        }
-#endif
+        [SerializeReference] private T[] _modules = Array.Empty<T>();
 
         public T[] Modules
         {
@@ -97,8 +77,7 @@ namespace Evbishop.Runtime.ModulesSystem
 
             for (int i = 0; i < _modules.Length; i++)
             {
-                Type moduleType = _modules[i].GetType();
-                if (interfaceType.IsAssignableFrom(moduleType))
+                if (interfaceType.IsInstanceOfType(_modules[i]))
                     return true;
             }
 
@@ -116,8 +95,7 @@ namespace Evbishop.Runtime.ModulesSystem
 
             for (int i = 0; i < _modules.Length; i++)
             {
-                Type moduleType = _modules[i].GetType();
-                if (interfaceType.IsAssignableFrom(moduleType))
+                if (interfaceType.IsInstanceOfType(_modules[i]))
                 {
                     result.Add((I)(IModule)_modules[i]);
                 }

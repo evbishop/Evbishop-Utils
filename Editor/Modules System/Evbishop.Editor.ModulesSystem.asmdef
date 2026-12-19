@@ -1,0 +1,19 @@
+{
+    "name": "Evbishop.Editor.ModulesSystem",
+    "rootNamespace": "Evbishop.Editor.ModulesSystem",
+    "references": [
+        "GUID:f89e351ee6e24b49a89e6a62e75f4ec8",
+        "GUID:db581a1f5d1946a4aa83865c69700b2d"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

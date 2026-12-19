@@ -1,8 +1,7 @@
-﻿using Evbishop.Runtime.ModulesSystem;
+﻿using Evbishop.Runtime.Inspector;
+using Evbishop.Runtime.ModulesSystem;
 using Evbishop.Runtime.UI.Modules;
 using Evbishop.Runtime.UI.Modules.Animator;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using System.Linq;
 using TheraBytes.BetterUi;
 using UnityEngine;
@@ -23,13 +22,15 @@ namespace Evbishop.Runtime.UI
         [field: SerializeField, FoldoutGroup("Pointer")] public UnityEvent PointerDownActions { get; set; }
         [field: SerializeField, FoldoutGroup("Pointer")] public UnityEvent PointerUpActions { get; set; }
 
-        [OdinSerialize, FoldoutGroup(MODULES)] public UIModulesSystem ModulesNormal { get; private set; } = new();
-        [OdinSerialize, FoldoutGroup(MODULES)] public UIModulesSystem ModulesHighlighted { get; private set; } = new();
-        [OdinSerialize, FoldoutGroup(MODULES)] public UIModulesSystem ModulesPressed { get; private set; } = new();
-        [OdinSerialize, FoldoutGroup(MODULES)] public UIModulesSystem ModulesSelected { get; private set; } = new();
-        [OdinSerialize, FoldoutGroup(MODULES)] public UIModulesSystem ModulesDisabled { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(MODULES)] public UIModulesSystem ModulesNormal { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(MODULES)] public UIModulesSystem ModulesHighlighted { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(MODULES)] public UIModulesSystem ModulesPressed { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(MODULES)] public UIModulesSystem ModulesSelected { get; private set; } = new();
+        [field: SerializeField, FoldoutGroup(MODULES)] public UIModulesSystem ModulesDisabled { get; private set; } = new();
 
         private BetterButton _button;
+
+        public static event System.Action OnAnyClicked;
 
         public UIModulesSystem[] Modules { get; private set; } = new UIModulesSystem[5];
 
@@ -69,6 +70,7 @@ namespace Evbishop.Runtime.UI
             _button = GetComponent<BetterButton>();
             _button.onClick.AddListener(() =>
             {
+                OnAnyClicked?.Invoke();
                 if (_deselectAfterPress)
                 {
                     EventSystem.current.SetSelectedGameObject(null);

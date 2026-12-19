@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,7 +9,7 @@ using UnityEngine.Localization;
 namespace Evbishop.Runtime.UI
 {
     [CreateAssetMenu(fileName = "UIHelper", menuName = "Scriptable Objects/Singletons/UI Helper")]
-    public class UIHelper : SerializedScriptableObject
+    public class UIHelper : ScriptableObject
     {
         #region Singleton
         private static string s_assetName => nameof(UIHelper);
@@ -39,8 +38,8 @@ namespace Evbishop.Runtime.UI
         }
         #endregion
 
-        [field: SerializeField, AssetsOnly] public InputActionReference InputBackButton { get; private set; }
-        [SerializeField, AssetsOnly] private TextAsset _profanityAsset;
+        [field: SerializeField] public InputActionReference InputBackButton { get; private set; }
+        [SerializeField] private TextAsset _profanityAsset;
         [SerializeField] private LocalizedString _keyErrorProfanity;
         public string ProfanityErrorMessage => _keyErrorProfanity.GetLocalizedString();
 
@@ -56,6 +55,7 @@ namespace Evbishop.Runtime.UI
             OnBackButtonPressed = null;
             InputBackButton.action.performed -= HandleBackButtonPressed;
             InputBackButton.action.performed += HandleBackButtonPressed;
+            InputBackButton.action.Enable();
             InitializeProfanityList();
         }
 

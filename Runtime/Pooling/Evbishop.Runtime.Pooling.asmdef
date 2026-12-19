@@ -2,6 +2,7 @@
     "name": "Evbishop.Runtime.Pooling",
     "rootNamespace": "Evbishop.Runtime.Pooling",
     "references": [
+        "GUID:d36da895726f4a928786e81eea57f647",
         "GUID:803f1c49d9b5cf945ab3f73b5bc7dc7b",
         "GUID:bcdee91bfcc353d42a8f4e9299bc306a",
         "GUID:f51ebe6a0ceec4240a699833d6309b23",

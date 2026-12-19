@@ -1,7 +1,9 @@
 {
     "name": "Evbishop.Editor.TextureBatchEditor",
     "rootNamespace": "Evbishop.Editor.Texture_Batch_Editor",
-    "references": [],
+    "references": [
+        "GUID:d36da895726f4a928786e81eea57f647"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

@@ -1,19 +1,22 @@
-﻿using DG.Tweening;
+﻿using Evbishop.Runtime.Inspector;
+using DG.Tweening;
 using Evbishop.Runtime.ModulesSystem;
 using Evbishop.Runtime.UI.Modules.Animator;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
+using System;
+using System.ComponentModel;
 using UnityEngine;
 
 namespace Evbishop.Runtime.UI.Modules.DOTween_Animation
 {
+    [Serializable]
+    [DisplayName("Move")]
     public class DOTweenMove : ModuleDOTween, INeedComponent<RectTransform>, IModuleAwakable
     {
-        [SerializeField, VerticalGroup(GROUP_FROM), ShowIf(nameof(playFrom), EStart.CustomValue)] private EDirection _fromDirection;
-        [SerializeField, VerticalGroup(GROUP_FROM), ShowIf(nameof(playFrom), EStart.CustomValue)] private Vector3 _fromOffset;
-        [SerializeField, VerticalGroup(GROUP_TO), ShowIf(nameof(playTo), EStart.CustomValue)] private EDirection _toDirection;
-        [SerializeField, VerticalGroup(GROUP_TO), ShowIf(nameof(playTo), EStart.CustomValue)] private Vector3 _toOffset;
-        [OdinSerialize] public RectTransform Component { get; set; }
+        [SerializeField, Column(COLUMN_FROM), ShowIf(nameof(playFrom), EStart.CustomValue)] private EDirection _fromDirection;
+        [SerializeField, Column(COLUMN_FROM), ShowIf(nameof(playFrom), EStart.CustomValue)] private Vector3 _fromOffset;
+        [SerializeField, Column(COLUMN_TO), ShowIf(nameof(playTo), EStart.CustomValue)] private EDirection _toDirection;
+        [SerializeField, Column(COLUMN_TO), ShowIf(nameof(playTo), EStart.CustomValue)] private Vector3 _toOffset;
+        [field: SerializeField] public RectTransform Component { get; set; }
 
         private Vector3 _from;
         private Vector3 _to;

@@ -2,6 +2,7 @@
     "name": "Evbishop.Runtime.UI.Modules.DOTween",
     "rootNamespace": "Evbishop.Runtime.UI.Modules.DOTween_Animation",
     "references": [
+        "GUID:d36da895726f4a928786e81eea57f647",
         "GUID:db581a1f5d1946a4aa83865c69700b2d",
         "GUID:708fc9e950846e044b811f44cdc61854",
         "GUID:94b0af51303dfdf42985327c93ea5fd9",

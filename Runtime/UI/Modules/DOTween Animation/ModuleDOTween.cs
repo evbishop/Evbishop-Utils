@@ -1,6 +1,7 @@
 ﻿using DG.Tweening;
 using Evbishop.Runtime.ModulesSystem;
 using Evbishop.Runtime.UI.Modules.Animator;
+using System;
 using UnityEngine;
 
 namespace Evbishop.Runtime.UI.Modules.DOTween_Animation
@@ -11,6 +12,7 @@ namespace Evbishop.Runtime.UI.Modules.DOTween_Animation
         PingPong = 1,
     }
 
+    [Serializable]
     public abstract class ModuleDOTween : AnimatorModule, IModuleDisposable
     {
         [SerializeField] protected float duration = 1;
@@ -30,7 +32,8 @@ namespace Evbishop.Runtime.UI.Modules.DOTween_Animation
             sequence?.Kill();
             sequence = DOTween
                 .Sequence()
-                .SetAutoKill(true);
+                .SetAutoKill(true)
+                .SetUpdate(true);
         }
 
         public override void Play(bool notify = true)

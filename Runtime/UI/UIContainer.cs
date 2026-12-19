@@ -1,10 +1,9 @@
+using Evbishop.Runtime.Inspector;
 using System;
 using Evbishop.Runtime.ModulesSystem;
 using Evbishop.Runtime.UI.Modules;
 using Evbishop.Runtime.UI.Modules.Animator;
 using Evbishop.Runtime.UI.Modules.Container;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -14,30 +13,23 @@ namespace Evbishop.Runtime.UI
     [RequireComponent(typeof(Canvas))]
     public class UIContainer : UIBehaviour
     {
-        private const string SELECTION = "Selection";
-        private const string SELECTION_HORIZONTAL = "Selection/Horizontal";
-        private const string ON_START = "On Start";
-        private const string ON_START_HORIZONTAL = "On Start/Horizontal";
-        private const string ON_HIDE = "On Hide";
-        private const string ON_HIDE_HORIZONTAL = "On Hide/Horizontal";
-
         [field: SerializeField, ReadOnly] public EVisibility Visibility { get; private set; }
 
-        [SerializeField, BoxGroup(ON_START), HorizontalGroup(ON_START_HORIZONTAL, Width = 200), HideLabel] private EStartBehaviour _startBehaviour = EStartBehaviour.None;
-        [SerializeField, HorizontalGroup(ON_START_HORIZONTAL)] private bool _notify = false;
+        [SerializeField, Header("On Start")] private EStartBehaviour _startBehaviour = EStartBehaviour.None;
+        [SerializeField] private bool _notify = false;
 
-        [SerializeField, BoxGroup(ON_HIDE), HorizontalGroup(ON_HIDE_HORIZONTAL, Width = 200), LabelText("Disable game object on hide"), LabelWidth(160)] private bool _isDisablingGameObjectOnHide = true;
-        [SerializeField, HorizontalGroup(ON_HIDE_HORIZONTAL), LabelText("Disable canvas on hide"), LabelWidth(160)] private bool _isDisablingCanvasOnHide = true;
+        [SerializeField, Header("On Hide"), LabelText("Disable game object on hide")] private bool _isDisablingGameObjectOnHide = true;
+        [SerializeField, LabelText("Disable canvas on hide")] private bool _isDisablingCanvasOnHide = true;
 
-        [SerializeField, BoxGroup(SELECTION), HorizontalGroup(SELECTION_HORIZONTAL, Width = 200), LabelText("Clear selected on show"), LabelWidth(160)] private bool _isClearingSelectedOnShow = false;
-        [SerializeField, HorizontalGroup(SELECTION_HORIZONTAL), LabelText("Clear selected on hide"), LabelWidth(160)] private bool _isClearingSelectedOnHide = false;
+        [SerializeField, Header("Selection"), LabelText("Clear selected on show")] private bool _isClearingSelectedOnShow = false;
+        [SerializeField, LabelText("Clear selected on hide")] private bool _isClearingSelectedOnHide = false;
 
         [SerializeField, FoldoutGroup(CALLBACKS)] public UnityEvent OnShow;
         [SerializeField, FoldoutGroup(CALLBACKS)] public UnityEvent OnShown;
         [SerializeField, FoldoutGroup(CALLBACKS)] public UnityEvent OnHide;
         [SerializeField, FoldoutGroup(CALLBACKS)] public UnityEvent OnHidden;
 
-        [OdinSerialize] public UIModulesSystem Modules { get; private set; } = new();
+        [field: SerializeField] public UIModulesSystem Modules { get; private set; } = new();
 
         private int _workingAnimators;
 
@@ -107,7 +99,7 @@ namespace Evbishop.Runtime.UI
             _eventCleanup.RemoveAllListeners();
         }
 
-        [Button, ButtonGroup, GUIColor("cyan"), ShowIf("@UnityEngine.Application.isPlaying")]
+        [Button(PlayModeOnly = true)]
         public void Show(bool instant = false)
         {
             Show(instant, true);
@@ -164,7 +156,7 @@ namespace Evbishop.Runtime.UI
             }
         }
 
-        [Button, ButtonGroup, GUIColor(1f, 0.7f, 0.7f), ShowIf("@UnityEngine.Application.isPlaying")]
+        [Button(PlayModeOnly = true)]
         public void Hide(bool instant = false)
         {
             Hide(instant, true);

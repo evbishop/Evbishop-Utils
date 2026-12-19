@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,10 +10,9 @@ namespace Evbishop.Runtime.UIUtils
         [SerializeField] bool isVertical = true;
         [SerializeField] int itemsInRow;
 
-        [InfoBox("Only one of these should be filled")]
-        [SerializeField, BoxGroup("Layout")] GridLayoutGroup grid;
-        [SerializeField, BoxGroup("Layout")] VerticalLayoutGroup verticalLayout;
-        [SerializeField, BoxGroup("Layout")] HorizontalLayoutGroup horizontalLayout;
+        [SerializeField, Header("Layout (fill only one)")] GridLayoutGroup grid;
+        [SerializeField] VerticalLayoutGroup verticalLayout;
+        [SerializeField] HorizontalLayoutGroup horizontalLayout;
 
         private void Awake()
         {

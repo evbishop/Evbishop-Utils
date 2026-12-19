@@ -1,5 +1,4 @@
 ﻿#if UNITY_EDITOR
-using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
 
@@ -9,7 +8,7 @@ namespace Evbishop.Editor.Texture_Batch_Editor
     {
         private const string GROUP_FOLDERS = "Search from folders";
 
-        [SerializeField, TabGroup(GROUP_FOLDERS)] private string[] searchFolders;
+        [SerializeField] private string[] searchFolders;
 
         private void CrawlTexturesInFolders(TextureAction action, bool isOn = false, int value = 0)
         {
@@ -38,7 +37,6 @@ namespace Evbishop.Editor.Texture_Batch_Editor
             }
         }
 
-        [Button(COUNT_TEXTURES), TabGroup(GROUP_FOLDERS)]
         private void CountTexturesFolders()
         {
             CrawlTexturesInFolders((bool _, int _, TextureImporter _, string _, ref int count) =>
@@ -47,14 +45,12 @@ namespace Evbishop.Editor.Texture_Batch_Editor
             });
         }
 
-        [Button(SET_CRUNCH_COMPRESSION), TabGroup(GROUP_FOLDERS)]
-        private void SetCrunchCompressionFolders(bool isOn, int quality = 75)
+        private void SetCrunchCompressionFolders(bool isOn, int quality)
         {
             CrawlTexturesInFolders(SetCrunchCompression, isOn, quality);
         }
 
-        [Button(SET_MIP_STREAMING), TabGroup(GROUP_FOLDERS)]
-        private void SetMipStreamingFolder(bool isOn, int priority = 0)
+        private void SetMipStreamingFolder(bool isOn, int priority)
         {
             CrawlTexturesInFolders(SetMipStreaming, isOn, priority);
         }

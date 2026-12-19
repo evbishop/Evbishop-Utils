@@ -1,10 +1,12 @@
 ﻿using Cysharp.Threading.Tasks;
 using Evbishop.Runtime.ModulesSystem;
+using System;
 using System.Threading;
 using UnityEngine;
 
 namespace Evbishop.Runtime.UI.Modules.Container
 {
+    [Serializable]
     public class ContainerModuleAutoHide : ContainerModule,
         IModuleAwakable<UIContainer>, IModuleDisposable
     {

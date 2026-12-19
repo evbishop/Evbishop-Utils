@@ -1,9 +1,9 @@
-using Sirenix.OdinInspector;
+using Evbishop.Runtime.Inspector;
 using UnityEngine;
 
 namespace Evbishop.Runtime.AddressablesUtils
 {
-    public class AddressableSO : SerializedScriptableObject
+    public class AddressableSO : ScriptableObject
     {
         [SerializeField, ReadOnly] private string _guid;
         public string Guid => _guid;

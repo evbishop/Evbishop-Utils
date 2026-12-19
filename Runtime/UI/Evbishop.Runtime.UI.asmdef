@@ -2,6 +2,7 @@
     "name": "Evbishop.Runtime.UI",
     "rootNamespace": "Evbishop.Runtime.UI",
     "references": [
+        "GUID:d36da895726f4a928786e81eea57f647",
         "GUID:db581a1f5d1946a4aa83865c69700b2d",
         "GUID:af217bfad4e696149854aaed5275c1bb",
         "GUID:bcdee91bfcc353d42a8f4e9299bc306a",

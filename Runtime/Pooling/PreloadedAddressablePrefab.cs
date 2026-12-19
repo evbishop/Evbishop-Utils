@@ -1,5 +1,4 @@
 using System;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -9,8 +8,8 @@ namespace Evbishop.Runtime.Pooling
     public struct PreloadedAddressablePrefab
     {
         [field: SerializeField] public AssetReferenceGameObject Prefab { get; private set; }
-        [field: SerializeField, GUIColor(nameof(GetCountColor)), MinValue(0)] public int Count { get; private set; }
-        [field: SerializeField, GUIColor(nameof(GetSizeColor)), MinValue(0)] public int MaxSize { get; private set; }
+        [field: SerializeField, Min(0)] public int Count { get; private set; }
+        [field: SerializeField, Min(0)] public int MaxSize { get; private set; }
 
         private Color GetCountColor()
         {

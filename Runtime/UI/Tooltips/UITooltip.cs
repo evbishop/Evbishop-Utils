@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using Evbishop.Runtime.Pooling;
-using JEGStudios.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;

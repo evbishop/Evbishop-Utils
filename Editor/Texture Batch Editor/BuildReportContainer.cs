@@ -1,5 +1,5 @@
 #if UNITY_EDITOR
-using Sirenix.OdinInspector;
+using Evbishop.Runtime.Inspector;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;

@@ -1,4 +1,4 @@
-using Sirenix.OdinInspector;
+using Evbishop.Runtime.Inspector;
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,19 +1,21 @@
-﻿using DG.Tweening;
+﻿using Evbishop.Runtime.Inspector;
+using DG.Tweening;
 using Evbishop.Runtime.ModulesSystem;
 using Evbishop.Runtime.UI.Modules.Animator;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
+using System;
+using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace Evbishop.Runtime.UI.Modules.DOTween_Animation
 {
-    [Title("Scale")]
+    [Serializable]
+    [DisplayName("Scale")]
     public class DOTweenScale : ModuleDOTween, INeedComponent<RectTransform>
     {
-        [SerializeField, VerticalGroup(GROUP_FROM), ShowIf(nameof(playFrom), EStart.CustomValue), FormerlySerializedAs("_from")] private Vector3 _customFrom = new(1, 1, 1);
-        [SerializeField, VerticalGroup(GROUP_TO), ShowIf(nameof(playTo), EStart.CustomValue), FormerlySerializedAs("_to")] private Vector3 _customTo = new(1, 1, 1);
-        [OdinSerialize] public RectTransform Component { get; set; }
+        [SerializeField, Column(COLUMN_FROM), ShowIf(nameof(playFrom), EStart.CustomValue), FormerlySerializedAs("_from")] private Vector3 _customFrom = new(1, 1, 1);
+        [SerializeField, Column(COLUMN_TO), ShowIf(nameof(playTo), EStart.CustomValue), FormerlySerializedAs("_to")] private Vector3 _customTo = new(1, 1, 1);
+        [field: SerializeField] public RectTransform Component { get; set; }
 
         private Vector3 _from;
         private Vector3 _to;

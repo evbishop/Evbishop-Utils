@@ -1,6 +1,6 @@
+using Evbishop.Runtime.Inspector;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -14,24 +14,24 @@ namespace Evbishop.Runtime.UI.Tooltips
         private const string HIDE = "Hide";
         private const string CALLBACKS = "Callbacks";
 
-        [SerializeField, AssetsOnly] private UITooltipInfo _tooltipInfo = null;
+        [SerializeField] private UITooltipInfo _tooltipInfo = null;
         [SerializeField] private float _showDelay;
-        [SerializeField, HorizontalGroup(SHOW, 190), LabelWidth(150)] private bool _showOnPointerEnter = true;
-        [SerializeField, HorizontalGroup(HIDE, 190), LabelWidth(150)] private bool _hideOnPointerExit = true;
-        [SerializeField, HorizontalGroup(SHOW, 190), LabelWidth(150)] private bool _showOnPointerClick = false;
-        [SerializeField, HorizontalGroup(HIDE, 190), LabelWidth(150)] private bool _hideOnPointerClick = false;
-        [SerializeField, EnumToggleButtons] private ETooltipParenting _parentMode = ETooltipParenting.TooltipsCanvas;
-        [SerializeField, EnumToggleButtons] private ETooltipTracking _trackingMode = ETooltipTracking.Disabled;
-        [SerializeField, ShowIf("@_trackingMode == ETooltipTracking.FollowTarget"), Tooltip("If tracking mode is set to 'Follow Target', this is the target to follow.")] private RectTransform _followTarget = null;
+        [SerializeField] private bool _showOnPointerEnter = true;
+        [SerializeField] private bool _hideOnPointerExit = true;
+        [SerializeField] private bool _showOnPointerClick = false;
+        [SerializeField] private bool _hideOnPointerClick = false;
+        [SerializeField] private ETooltipParenting _parentMode = ETooltipParenting.TooltipsCanvas;
+        [SerializeField] private ETooltipTracking _trackingMode = ETooltipTracking.Disabled;
+        [SerializeField, ShowIf(nameof(_trackingMode), ETooltipTracking.FollowTarget), Tooltip("If tracking mode is set to 'Follow Target', this is the target to follow.")] private RectTransform _followTarget = null;
         [SerializeField] private ETooltipPositioning _positionMode = ETooltipPositioning.MiddleCenter;
         [SerializeField] private Vector3 _positionOffset = Vector3.zero;
-        [SerializeField, PropertySpace(5, 0)] private bool _overrideMaximumWidth = false;
+        [SerializeField, Space] private bool _overrideMaximumWidth = false;
         [SerializeField, ShowIf(nameof(_overrideMaximumWidth))] private float _maximumWidth = 0f;
-        [SerializeField, PropertySpace(5, 0)] private bool _overrideTexts = false;
-        [field: SerializeField, ShowIf(nameof(_overrideTexts)), PropertySpace(0, 5)] public string[] Texts { get; set; } = null;
+        [SerializeField, Space] private bool _overrideTexts = false;
+        [field: SerializeField, ShowIf(nameof(_overrideTexts))] public string[] Texts { get; set; } = null;
         [SerializeField] private bool _overrideSprites = false;
-        [field: SerializeField, ShowIf(nameof(_overrideSprites)), PropertySpace(0, 5)] public Sprite[] Sprites { get; set; } = null;
-        [field: SerializeField, PropertySpace(5, 5)] public UnityEvent[] TooltipEvents { get; private set; }
+        [field: SerializeField, ShowIf(nameof(_overrideSprites))] public Sprite[] Sprites { get; set; } = null;
+        [field: SerializeField, Space] public UnityEvent[] TooltipEvents { get; private set; }
 
         [SerializeField, FoldoutGroup(CALLBACKS)] public UnityEvent OnShow = new();
         [SerializeField, FoldoutGroup(CALLBACKS)] public UnityEvent OnHidden = new();

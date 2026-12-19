@@ -1,7 +1,7 @@
-﻿using System;
+﻿using Evbishop.Runtime.Inspector;
+using System;
 using System.Collections;
 using System.Globalization;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
